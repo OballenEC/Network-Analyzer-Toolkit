@@ -9,8 +9,7 @@ from src.results_manager import build_result, build_summary, DiagnosticResult
 from src.latency_analyzer import classify_latency, is_slow
 from src.exporter import export_csv
 from src.port_scanner import scan_ports
-from src.topology import render_topology, render_discovered_topology
-from src.topology_discovery import discover_topology
+from src.topology import render_topology
 from src.packet_tracer_export import generate_pkt_topology
 from src.device_manager import get_device_info_ssh, get_snmp_metrics
 from src.monitor import save_to_history, load_history
