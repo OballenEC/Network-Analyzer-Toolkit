@@ -9,7 +9,8 @@ from src.results_manager import build_result, build_summary, DiagnosticResult
 from src.latency_analyzer import classify_latency, is_slow
 from src.exporter import export_csv
 from src.port_scanner import scan_ports
-from src.topology import render_topology
+from src.topology import render_topology, render_discovered_topology
+from src.topology_discovery import discover_topology
 from src.packet_tracer_export import generate_pkt_topology
 from src.device_manager import get_device_info_ssh, get_snmp_metrics
 from src.monitor import save_to_history, load_history
@@ -65,7 +66,26 @@ def show_manual():
         color: #0a0e14 !important;
         box-shadow: 0 0 20px #00ff41;
     }
-    </style>
+    
+/* -------- OCULTAR BOTONES MOLESTOS -------- */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="collapsedControl"] {
+    display: none !important;
+}
+
+[data-testid="stHeaderActionElements"],
+.stMarkdown h1 > a,
+.stMarkdown h2 > a,
+.stMarkdown h3 > a {
+    display: none !important;
+}
+/* -------- OCULTAR BOTÓN COLAPSAR SIDEBAR -------- */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="collapsedControl"],
+[data-testid="stSidebarHeader"] button {
+    display: none !important;
+    visibility: hidden !important;
+}</style>
     """, unsafe_allow_html=True)
 
     st.markdown("""
@@ -611,7 +631,6 @@ with st.sidebar:
             f'<span class="hud-module-name">{name}'
             f'<span class="hud-info-icon" title="{desc}">ⓘ</span>'
             f'</span>'
-            f'<span class="hud-module-desc">{desc}</span>'
             f'</div>'
             f'</div>'
         )
@@ -629,7 +648,7 @@ with st.sidebar:
             <span>Gestor SSH</span> <span style="color:#00bfff">LISTO</span>
         </div>
         <div style="display:flex; justify-content:space-between;">
-            <span>Pruebas</span> <span style="color:#00ff41">31 SUPERADAS</span>
+            <span>Pruebas</span> <span style="color:#00ff41">48 SUPERADAS</span>
         </div>
     </div>
     """, unsafe_allow_html=True)
